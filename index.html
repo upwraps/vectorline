@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+  <title>Vectorline</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="c"></canvas>
+
+  <div id="menu" class="overlay show">
+    <div class="panel">
+      <h1>VECTORLINE</h1>
+      <p class="tag">Ride the light. Cut them off.</p>
+      <div class="modes">
+        <button data-mode="duel">Duel<small>you vs 1 bot · first to 3</small></button>
+        <button data-mode="ffa">Free-for-all<small>you vs bots · first to 5</small></button>
+        <button data-mode="local">Local 2 player<small>one keyboard · first to 3</small></button>
+      </div>
+      <div class="opts">
+        <label>Bot skill
+          <select id="difficulty">
+            <option value="easy">Easy</option>
+            <option value="medium" selected>Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </label>
+        <label>Bots in free-for-all
+          <input type="range" id="botcount" min="2" max="7" value="4">
+          <span id="botval">4</span>
+        </label>
+      </div>
+      <ul class="how">
+        <li><b>Don't crash.</b> Walls and every trail are deadly, your own included. Two heads meeting kill both.</li>
+        <li><b>Ride trails for speed.</b> Stay close to a trail to go faster and fill your boost meter.</li>
+        <li><b>Boost.</b> When the meter is full, press <kbd>Space</kbd> (or tap) for a burst of speed.</li>
+        <li><b>Controls.</b> <kbd>WASD</kbd> / arrow keys or swipe. <kbd>Esc</kbd> pauses.<br>
+          Local 2P: P1 <kbd>WASD</kbd> + <kbd>Left Shift</kbd>, P2 arrows + <kbd>Enter</kbd>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="over" class="overlay">
+    <div class="panel small">
+      <h2 id="overTitle"></h2>
+      <div id="overBody"></div>
+      <div class="row">
+        <button id="again">Play again</button>
+        <button id="toMenu" class="ghost">Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="pause" class="overlay">
+    <div class="panel small">
+      <h2>Paused</h2>
+      <div class="row">
+        <button id="resume">Resume</button>
+        <button id="quit" class="ghost">Quit to menu</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
